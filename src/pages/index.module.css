@@ -16,10 +16,10 @@
   }
 }
 
+/* Una columna del ancho del botón más largo: los dos quedan iguales. */
 .buttons {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: max-content;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 0.75rem;
 }
