@@ -25,6 +25,11 @@ function HomepageHeader() {
               to="/docs/intro">
               Ir a la documentación✨
             </Link>
+            <Link
+              className="button button--secondary button--md"
+              to="/diagnostico">
+              Hacer el diagnóstico
+            </Link>
           </div>
           </div>
         </div>
