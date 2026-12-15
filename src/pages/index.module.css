@@ -23,3 +23,79 @@
   justify-content: center;
   gap: 0.75rem;
 }
+
+
+/* La foto abre "quién soy": anillo que late y globito invitan a tocarla. */
+.avatarArea {
+  position: relative;
+  display: inline-block;
+}
+
+.avatarBoton {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: block;
+}
+
+.avatarBoton:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.invita {
+  animation: latido 2.4s ease-out infinite;
+}
+
+@keyframes latido {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+  70% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+.girando img {
+  animation: giro 0.8s ease-in-out;
+}
+
+@keyframes giro {
+  to { transform: rotate(1turn); }
+}
+
+.globo {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: #fff;
+  color: #1c1e21;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.globo::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 4px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invita, .globo, .girando img { animation: none; }
+}

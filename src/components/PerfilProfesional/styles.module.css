@@ -1,0 +1,298 @@
+.perfil {
+  --perfil-fondo: #f7f5fb;
+  --perfil-card: #ffffff;
+  --perfil-borde: rgba(174, 91, 246, 0.18);
+  --perfil-texto-suave: #55506a;
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, rgba(174, 91, 246, 0.14), transparent 60%),
+    radial-gradient(40rem 25rem at 100% 0%, rgba(0, 170, 255, 0.10), transparent 60%),
+    var(--perfil-fondo);
+  padding: 4rem 0 5rem;
+  scroll-margin-top: var(--ifm-navbar-height);
+  animation: aparecer 0.5s ease-out;
+}
+
+[data-theme='dark'] .perfil {
+  --perfil-fondo: #12101a;
+  --perfil-card: rgba(255, 255, 255, 0.04);
+  --perfil-borde: rgba(255, 255, 255, 0.09);
+  --perfil-texto-suave: #b3adc6;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.titulo {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  max-width: 40rem;
+  margin-bottom: 1rem;
+}
+
+.degrade {
+  background: linear-gradient(90deg, #ae5bf6, #00aaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bajada {
+  max-width: 38rem;
+  font-size: 1.1rem;
+  color: var(--perfil-texto-suave);
+  margin-bottom: 2.5rem;
+}
+
+/* Texto a la izquierda, foto real a la derecha. */
+.encabezado {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.encabezado .bajada {
+  margin-bottom: 0;
+}
+
+.polaroid {
+  margin: 0;
+  background: #fff;
+  padding: 0.6rem 0.6rem 0.9rem;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  transform: rotate(3deg);
+  transition: transform 0.3s;
+  width: 200px;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-family: 'Yusei Magic', sans-serif;
+  font-size: 0.9rem;
+  color: #3a3550;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  background: var(--perfil-card);
+  border: 1px solid var(--perfil-borde);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ifm-color-primary);
+}
+
+.card h3 {
+  margin: 0.5rem 0;
+}
+
+.card p {
+  color: var(--perfil-texto-suave);
+  margin-bottom: 0.75rem;
+}
+
+.cardAncha {
+  grid-column: span 2;
+}
+
+.cardCompleta {
+  grid-column: 1 / -1;
+}
+
+.icono {
+  font-size: 1.6rem;
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips li {
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  border: 1px solid var(--perfil-borde);
+  background: rgba(174, 91, 246, 0.08);
+}
+
+.enlace {
+  font-weight: 600;
+}
+
+/* Proyectos: cada tarjeta es un link al repo. */
+.proyectosEncabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 3rem 0 1rem;
+}
+
+.subtitulo {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.proyectos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.proyectos > li {
+  margin: 0;
+  display: flex;
+}
+
+.proyecto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--perfil-card);
+  border: 1px solid var(--perfil-borde);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: inherit;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+a.proyecto:hover {
+  transform: translateY(-3px);
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+  color: inherit;
+}
+
+.proyectoPendiente {
+  border-style: dashed;
+}
+
+.proyectoCabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.proyectoCabecera h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.estado {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: var(--ifm-color-primary);
+  background: rgba(174, 91, 246, 0.12);
+}
+
+.proyecto p {
+  color: var(--perfil-texto-suave);
+  font-size: 0.92rem;
+  margin-bottom: 0.75rem;
+}
+
+.repo {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ifm-color-primary);
+}
+
+.proyectoPendiente .repo {
+  color: var(--perfil-texto-suave);
+}
+
+.contacto {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.boton {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  transition: background 0.2s, color 0.2s;
+}
+
+.boton:hover {
+  background: var(--ifm-color-primary);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media screen and (min-width: 997px) and (max-width: 1200px) {
+  .proyectos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 996px) {
+  .perfil {
+    padding: 3rem 1rem 4rem;
+  }
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .encabezado {
+    grid-template-columns: 1fr;
+  }
+  .polaroid {
+    justify-self: center;
+    width: 180px;
+  }
+  .cardAncha {
+    grid-column: auto;
+  }
+  .proyectos {
+    grid-template-columns: 1fr;
+  }
+}
